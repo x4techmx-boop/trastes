@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202820">
+<title>Trastes — Karim & Gael</title>
+<style>
+:root{
+ --bg:#f3f2ed;--paper:#fffefa;--ink:#202820;--muted:#858a80;--line:#e9e8df;
+ --forest:#283a2d;--lime:#d7f36a;--lime-dark:#3e5127;--lilac:#e8e1f1;
+ --orange:#f0a66b;--red:#a84f43;--shadow:0 10px 32px rgba(33,43,31,.055)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Avenir Next",Avenir,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer}
+.shell{width:min(100%,680px);margin:auto}
+header{padding:21px 19px 25px;background:var(--forest);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em;font-size:17px}
+.mark{width:34px;height:34px;background:var(--lime);color:var(--forest);border-radius:11px;display:grid;place-items:center;font-size:18px}
+.tag{font-size:10px;color:#c4cbbf;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.header-title{font-size:clamp(27px,7vw,39px);font-weight:850;letter-spacing:-.06em;line-height:1.02;margin:27px 0 8px}
+.header-sub{font-size:13px;color:#d2d8d0;margin:0}
+main{padding:18px 15px 32px}
+.section-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:850;margin:0 0 10px 3px}
+.hero{background:var(--lime);border-radius:22px;padding:18px 19px 19px;position:relative;overflow:hidden;color:#263322}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #26332217;border-radius:50%;right:-67px;top:-85px;box-shadow:0 0 0 23px #26332208,0 0 0 47px #26332207}
+.hero-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.hero-kicker{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+.hero-date{font-size:12px;margin-top:4px;font-weight:650}
+.hero-icon{font-size:27px}
+.hero-name{font-size:43px;font-weight:900;letter-spacing:-.07em;line-height:1;margin:19px 0 5px;position:relative;z-index:1}
+.hero-foot{font-size:12px;font-weight:650;opacity:.76;position:relative;z-index:1}
+.hero-status{display:inline-flex;margin-top:14px;border-radius:99px;background:#26332212;padding:7px 10px;font-size:10px;font-weight:850;position:relative;z-index:1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}
+.upload-card{margin-top:15px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.card-title{font-size:17px;font-weight:850;letter-spacing:-.04em;margin:0}
+.card-desc{font-size:12px;line-height:1.45;color:var(--muted);margin:4px 0 0}
+.step{font-size:10px;font-weight:850;background:#f0f0e9;padding:6px 8px;border-radius:8px;color:#6c7167;white-space:nowrap}
+#photo{display:none}
+.drop{width:100%;min-height:105px;border:1.5px dashed #c9cec1;background:#f8f8f2;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;text-align:left;color:var(--ink)}
+.cam{width:42px;height:42px;border-radius:13px;background:var(--lime);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.drop strong{display:block;font-size:13px;font-weight:850}.drop small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+#preview{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px}
+.primary{width:100%;height:50px;background:var(--forest);color:#fff;border:0;border-radius:14px;font-size:13px;font-weight:850;margin-top:11px;transition:transform .12s}
+.primary:active{transform:scale(.985)}.primary:disabled{opacity:.35;cursor:not-allowed}
+.feedback{font-size:11px;color:var(--muted);line-height:1.45;margin:10px 2px 0}
+.success{display:none;background:#edf4df;color:#435c2a;padding:12px;border-radius:13px;font-size:12px;font-weight:750;margin-top:10px}
+.calendar-section{margin-top:23px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.section-head h2{font-size:18px;letter-spacing:-.045em;margin:0;font-weight:850}
+.section-head small{font-size:11px;color:var(--muted)}
+.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.monthbar strong{font-size:14px;text-transform:capitalize;letter-spacing:-.02em}
+.monthbar button{width:34px;height:34px;border:0;border-radius:11px;background:#f0f0e9;color:var(--ink);font-size:20px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;font-size:10px;color:#9a9e95;font-weight:800;padding:4px 0 7px}
+.day{min-width:0;min-height:65px;border:1px solid transparent;background:#f7f7f1;border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+.day:disabled{opacity:.25}.day.selected{border-color:var(--forest);background:#eff4e5}
+.day.today .num{background:var(--forest);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.day .num{font-size:11px;font-weight:850;height:22px;display:grid;place-items:center}
+.initial{width:22px;height:22px;border-radius:8px;background:#dfe8d7;color:#405b39;font-size:10px;font-weight:900;display:grid;place-items:center}
+.day.gael .initial{background:var(--lilac);color:#66517c}
+.done-label{font-size:8px;font-weight:850;color:#50713b}
+.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:13px}
+.legend span{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}
+.swatch{width:9px;height:9px;border-radius:3px;background:#dfe8d7}.swatch.lilac{background:var(--lilac)}
+.history{margin-top:22px}
+.history-list{display:flex;flex-direction:column}
+.entry{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.entry img{width:48px;height:48px;object-fit:cover;border-radius:12px;background:#eee;flex-shrink:0}
+.entry-info{flex:1;min-width:0}.entry-info strong{display:block;font-size:12px;font-weight:850}.entry-info small{font-size:10px;color:var(--muted)}
+.tick{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#edf4df;color:#4e6b35;font-weight:900;font-size:13px}
+.empty{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;padding:19px 6px}
+.rule{display:flex;gap:10px;padding:13px 14px;margin-top:15px;background:#f2eee5;border-radius:15px;color:#66604f;font-size:11px;line-height:1.45}
+.rule strong{display:block;color:#353a30;font-size:12px;margin-bottom:2px}
+footer{text-align:center;color:#a2a69e;font-size:10px;padding:18px 10px}
+@media(min-width:650px){
+ header{padding:25px 25px 29px}.desktop-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
+ .upload-card{margin-top:0}.calendar-section{margin-top:0}.hero{padding:22px}.day{min-height:70px}
+}
+</style>
+</head>
+<body>
+<header><div class="shell">
+ <div class="nav"><div class="wordmark"><div class="mark">✳</div>TRASTES<span style="color:var(--lime)">.</span></div><div class="tag">Karim + Gael</div></div>
+ <div class="header-title">La cocina no<br>se lava sola.</div>
+ <p class="header-sub">Turnos claros. Foto lista. Cero pretextos.</p>
+</div></header>
+<main class="shell">
+ <div class="section-label">Siguiente en la lista</div>
+ <section class="hero">
+  <div class="hero-top"><div><div class="hero-kicker">Mañana le toca a</div><div class="hero-date" id="turnDate">Martes, 8 de diciembre</div></div><div class="hero-icon">✳</div></div>
+  <div class="hero-name" id="turnPerson">Karim</div>
+  <div class="hero-foot" id="turnHint">Deja el fregadero impecable.</div>
+  <div class="hero-status" id="turnStatus">● Pendiente de evidencia</div>
+ </section>
+
+ <div class="desktop-grid">
+  <section class="card upload-card">
+   <div class="card-head"><div><h2 class="card-title">¿Ya lavaste?</h2><p class="card-desc" id="actionSubtitle">Elige tu día, sube la evidencia y queda listo.</p></div><span class="step">01 / 02</span></div>
+   <label class="drop" for="photo"><span class="cam">📷</span><span><strong id="uploadTitle">Subir foto de evidencia</strong><small>Toma una foto o selecciónala de tu galería</small></span></label>
+   <input id="photo" type="file" accept="image/*" capture="environment">
+   <img id="preview" alt="Vista previa de evidencia">
+   <button class="primary" id="doneBtn" disabled>Confirmar que ya lavé</button>
+   <div class="success" id="success">✓ Quedó registrado. ¡Gracias por cumplir!</div>
+   <p class="feedback" id="feedback">Selecciona tu día en el calendario para empezar.</p>
+  </section>
+
+  <section class="calendar-section">
+   <div class="section-head"><h2>Calendario</h2><small>Toca una fecha</small></div>
+   <div class="card">
+    <div class="monthbar"><button id="prev" aria-label="Mes anterior">‹</button><strong id="monthTitle"></strong><button id="next" aria-label="Mes siguiente">›</button></div>
+    <div class="calendar" id="calendar"></div>
+    <div class="legend"><span><i class="swatch"></i> Karim</span><span><i class="swatch lilac"></i> Gael</span><span>✓ Con evidencia</span></div>
+   </div>
+  </section>
+ </div>
+
+ <section class="history">
+  <div class="section-head"><h2>Quién sí cumplió 👀</h2><small id="count">0 registros</small></div>
+  <div class="card"><div class="history-list" id="history"></div></div>
+ </section>
+ <div class="rule"><span style="font-size:17px">↪</span><div><strong>La regla es simple</strong>Si no hay foto, el turno no cuenta. La misma persona vuelve a tener el turno al día siguiente. Solo al subir evidencia pasa el turno al otro.</div></div>
+ <footer>TRASTES. · Hecho para que el acuerdo se cumpla.</footer>
+</main>
+<script>
+const PEOPLE=['Karim','Gael'],START=new Date(2026,11,8),KEY='trastes_karim_gael_v3';
+let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let view=new Date(START.getFullYear(),START.getMonth(),1),selected=key(START),pendingPhoto=null;
+function key(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fromKey(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function fmt(d,o){return new Intl.DateTimeFormat('es-MX',o).format(d)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('No hay espacio suficiente para guardar esta foto. Intenta con otra imagen.')}}
+function assignment(k){let target=fromKey(k);if(target<START)return null;let person=0;for(let d=new Date(START);d<target;d.setDate(d.getDate()+1)){let r=records[key(d)];if(r?.done&&r.photo)person=1-person}return PEOPLE[person]}
+function isDone(k){return !!(records[k]?.done&&records[k]?.photo)}
+function render(){
+ let now=new Date();now.setHours(0,0,0,0);let tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
+ let nk=key(tomorrow),np=assignment(nk);
+ document.getElementById('turnDate').textContent=fmt(tomorrow,{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('turnPerson').textContent=np||'—';
+ document.getElementById('turnHint').textContent=isDone(nk)?'Este turno ya quedó registrado.':'Deja el fregadero impecable.';
+ document.getElementById('turnStatus').textContent=isDone(nk)?'✓ Con evidencia':'● Pendiente de evidencia';
+ let d=fromKey(selected),who=assignment(selected),r=records[selected],past=d<now;
+ document.getElementById('actionSubtitle').textContent=who?`${fmt(d,{weekday:'long',day:'numeric',month:'long'})} · Le toca a ${who}.`:'Los turnos empiezan el 8 de diciembre de 2026.';
+ document.getElementById('doneBtn').disabled=!(who&&pendingPhoto&&!isDone(selected)&&!past);
+ document.getElementById('doneBtn').textContent=isDone(selected)?'Ya quedó registrado':'Confirmar que ya lavé';
+ document.getElementById('success').style.display=isDone(selected)?'block':'none';
+ document.getElementById('feedback').textContent=isDone(selected)?'La evidencia está guardada en el historial.':past?'Este día ya pasó. Puedes consultar el registro, pero no completar un turno atrasado.':who?'Sube una foto donde se vea que los trastes ya están limpios.':'Selecciona una fecha disponible.';
+ let p=document.getElementById('preview');
+ if(pendingPhoto){p.src=pendingPhoto;p.style.display='block';document.getElementById('uploadTitle').textContent='Foto lista · Cambiar foto'}
+ else if(r?.photo){p.src=r.photo;p.style.display='block';document.getElementById('uploadTitle').textContent='Evidencia adjunta'}
+ else{p.removeAttribute('src');p.style.display='none';document.getElementById('uploadTitle').textContent='Subir foto de evidencia'}
+ document.getElementById('monthTitle').textContent=fmt(view,{month:'long',year:'numeric'});
+ let cal=document.getElementById('calendar');cal.innerHTML='';
+ ['L','M','M','J','V','S','D'].forEach(x=>{let e=document.createElement('div');e.className='weekday';e.textContent=x;cal.append(e)});
+ let first=new Date(view.getFullYear(),view.getMonth(),1),offset=(first.getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+ for(let i=0;i<offset;i++)cal.append(document.createElement('div'));
+ for(let n=1;n<=days;n++){let dt=new Date(view.getFullYear(),view.getMonth(),n),k=key(dt),person=assignment(k),done=isDone(k),b=document.createElement('button');b.className='day'+(k===selected?' selected':'')+(k===key(now)?' today':'')+(person==='Gael'?' gael':'');b.disabled=!person;b.innerHTML=`<span class="num">${n}</span><span class="initial">${person?person[0]:'-'}</span>${done?'<span class="done-label">✓ foto</span>':''}`;b.setAttribute('aria-label',`${n}: ${person||'sin turno'}${done?', completado':''}`);b.onclick=()=>{selected=k;pendingPhoto=null;document.getElementById('photo').value='';render()};cal.append(b)}
+ let entries=Object.keys(records).filter(isDone).sort().reverse(),hist=document.getElementById('history');hist.innerHTML='';document.getElementById('count').textContent=`${entries.length} ${entries.length===1?'registro':'registros'}`;
+ if(!entries.length)hist.innerHTML='<div class="empty">Todavía no hay evidencia.<br>El primer lavado registrado aparecerá aquí.</div>';
+ entries.forEach(k=>{let r=records[k],row=document.createElement('div');row.className='entry';let img=document.createElement('img');img.src=r.photo;img.alt='Foto de evidencia';let info=document.createElement('div');info.className='entry-info';let strong=document.createElement('strong');strong.textContent=r.person+' · '+fmt(fromKey(k),{day:'numeric',month:'long',year:'numeric'});let small=document.createElement('small');small.textContent='Lavó y subió su foto';info.append(strong,small);let tick=document.createElement('div');tick.className='tick';tick.textContent='✓';row.append(img,info,tick);hist.append(row)})
+}
+document.getElementById('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Selecciona una fotografía.');return}let reader=new FileReader();reader.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,1000/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);pendingPhoto=c.toDataURL('image/jpeg',.7);render()};im.src=reader.result};reader.readAsDataURL(f)};
+document.getElementById('doneBtn').onclick=()=>{let who=assignment(selected),d=fromKey(selected),today=new Date();today.setHours(0,0,0,0);if(!who||!pendingPhoto||isDone(selected)||d<today)return;records[selected]={person:who,done:true,photo:pendingPhoto,at:new Date().toISOString()};save();pendingPhoto=null;document.getElementById('photo').value='';render()};
+document.getElementById('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
+document.getElementById('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+render();
+</script>
+</body></html>
